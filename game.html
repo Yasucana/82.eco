@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ecosystem Sim</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    canvas { border: 1px solid #000; }
+    #logDisplay { height: 150px; overflow-y: scroll; border: 1px solid #ccc; padding: 10px; margin-top: 10px; background-color: #f9f9f9; }
+  </style>
+</head>
+<body>
+  <button onclick="addAgent('plant')">Add Plant</button>
+  <button onclick="addAgent('herbivore')">Add Herbivore</button>
+  <button onclick="addAgent('predator')">Add Predator</button>
+  <button onclick="removeAgent()">Remove Random</button>
+  <button onclick="introduceInvasive()">Introduce Invasive</button>
+
+  <label>Sim Speed: <input type="number" value="1" min="1" max="10" onchange="setSpeed(this.value)"></label>
+  <label>Mutation Rate: <input type="number" value="0.02" min="0" max="1" step="0.01" onchange="setMutation(this.value)"></label>
+  <label>Weather Freq: <input type="number" value="300" min="50" max="1000" onchange="setWeatherFreq(this.value)"></label>
+
+  <canvas id="gameCanvas" width="800" height="400"></canvas>
+  <canvas id="graphCanvas" width="800" height="200"></canvas>
+  <div id="stats">Plants: 0 | Herbivores: 0 | Predators: 0 | Mutations: 0 | Weather: Sunny</div>
+  <div id="logDisplay"></div> <!-- 新しいログ表示エリア -->
+
+  <script src="ecosystem.js"></script>
+</body>
+</html>
